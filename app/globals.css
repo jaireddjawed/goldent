@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+/* Plantilla: Clásico Dorado — negro profundo y oro, fiel a la marca Goldent. */
+@theme {
+  --color-ink: #0b0b0c;
+  --color-ink-2: #141416;
+  --color-ink-3: #1d1d20;
+  --color-cream: #f5f0e6;
+  --color-muted: #a8a29a;
+  --color-gold: #d4af37;
+  --color-gold-light: #f2dc8c;
+  --color-gold-dark: #a8842a;
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(100deg, var(--color-gold-dark), var(--color-gold-light) 45%, var(--color-gold) 70%, var(--color-gold-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background: linear-gradient(100deg, var(--color-gold-dark), var(--color-gold-light) 50%, var(--color-gold));
+}
+
+@utility gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+details summary::-webkit-details-marker {
+  display: none;
 }
