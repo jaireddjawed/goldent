@@ -1,5 +1,52 @@
 @import "tailwindcss";
 
+/* Plantilla: Familiar — cálida, redondeada y amigable para niños y familias. */
+@theme {
+  --color-cream: #fffaf2;
+  --color-plum: #3b2a5a;
+  --color-sun: #ffc93c;
+  --color-sun-soft: #fff1c7;
+  --color-berry: #ff6f91;
+  --color-berry-soft: #ffe0e8;
+  --color-sky: #4fb3ff;
+  --color-sky-soft: #ddf0ff;
+  --color-leaf: #45c486;
+  --color-leaf-soft: #dcf6e8;
+  --color-lilac: #9b7bff;
+  --color-lilac-soft: #ece6ff;
+
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+@utility blob {
+  border-radius: 62% 38% 46% 54% / 55% 45% 55% 45%;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility animate-bob {
+  animation: bob 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob {
+    animation: none;
+  }
+}
+
+details summary::-webkit-details-marker {
+  display: none;
 }
