@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const grotesk = Space_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
-const sans = Montserrat({
-  variable: "--font-montserrat",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -31,8 +29,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-PE" className={`${display.variable} ${sans.variable} antialiased`}>
-      <body className="bg-ink text-cream font-sans">
+    <html lang="es-PE" className={`${grotesk.variable} ${inter.variable} antialiased`}>
+      <body className="bg-night font-sans text-slate-300">
         <JsonLd />
         {children}
       </body>

@@ -1,38 +1,44 @@
 @import "tailwindcss";
 
-/* Plantilla: Clásico Dorado — negro profundo y oro, fiel a la marca Goldent. */
+/* Plantilla: Clínica Premium — oscura y tecnológica, con tarjetas de vidrio. */
 @theme {
-  --color-ink: #0b0b0c;
-  --color-ink-2: #141416;
-  --color-ink-3: #1d1d20;
-  --color-cream: #f5f0e6;
-  --color-muted: #a8a29a;
-  --color-gold: #d4af37;
-  --color-gold-light: #f2dc8c;
-  --color-gold-dark: #a8842a;
+  --color-night: #060914;
+  --color-night-2: #0b1022;
+  --color-cyan: #22d3ee;
+  --color-violet: #8b5cf6;
+  --color-gold: #e4c56a;
 
-  --font-display: var(--font-cormorant), "Times New Roman", serif;
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@utility text-gold-gradient {
-  background: linear-gradient(100deg, var(--color-gold-dark), var(--color-gold-light) 45%, var(--color-gold) 70%, var(--color-gold-dark));
+@utility glass {
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@utility text-glow {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-@utility bg-gold-gradient {
-  background: linear-gradient(100deg, var(--color-gold-dark), var(--color-gold-light) 50%, var(--color-gold));
+@utility bg-glow {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
 }
 
-@utility gold-rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+@utility grid-lines {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
 }
 
 details summary::-webkit-details-marker {
