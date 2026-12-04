@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
 import "./globals.css";
+
+const grotesk = Space_Grotesk({
+  variable: "--font-grotesk",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -18,8 +29,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-PE" className="antialiased">
-      <body>
+    <html lang="es-PE" className={`${grotesk.variable} ${inter.variable} antialiased`}>
+      <body className="bg-night font-sans text-slate-300">
         <JsonLd />
         {children}
       </body>
