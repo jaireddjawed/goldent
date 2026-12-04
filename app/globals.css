@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* Plantilla: Editorial — estilo revista, tipografía grande y tonos tierra. */
+@theme {
+  --color-paper: #f3eee6;
+  --color-paper-2: #e9e1d4;
+  --color-ink: #1d1b18;
+  --color-ink-soft: #57524a;
+  --color-terra: #b4532f;
+  --color-olive: #5f5e36;
+
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
 }
